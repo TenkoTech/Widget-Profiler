@@ -1,0 +1,120 @@
+{
+  "id": "tenko.panel.profile",
+  "name": "Widget Profiler layouts",
+  "version": "0.4.2",
+  "description": "Arrange the Widget Profiler. Choose the order of its tabs, which metric columns the widget, plugin and startup tables show and in what order, and compact rows. Tenko keeps each title and unit and records every measurement.",
+  "runtime": "wasm",
+  "component": "plugin.component.wasm",
+  "minApiVersion": "1.0.0",
+  "capabilities": {},
+  "contributes": {
+    "panelLayout": {
+      "widget": "tools",
+      "surface": "profile"
+    },
+    "widgets": [
+      {
+        "id": "tools",
+        "label": "Widget Profiler layouts",
+        "icon": "layout",
+        "menus": [
+          "panel"
+        ],
+        "formFactors": [
+          "desktop"
+        ]
+      }
+    ],
+    "settings": {
+      "fields": [
+        {
+          "id": "layout",
+          "type": "select",
+          "label": "Layout",
+          "default": "cost",
+          "options": [
+            {
+              "value": "cost",
+              "label": "Connection cost"
+            },
+            {
+              "value": "overview",
+              "label": "Overview"
+            },
+            {
+              "value": "boot",
+              "label": "Startup review"
+            }
+          ]
+        },
+        {
+          "id": "first",
+          "type": "select",
+          "label": "First shortcut",
+          "default": "layout",
+          "options": [
+            {
+              "value": "layout",
+              "label": "Follow the layout"
+            },
+            {
+              "value": "widgets",
+              "label": "Widgets"
+            },
+            {
+              "value": "plugins",
+              "label": "Plugins"
+            },
+            {
+              "value": "startups",
+              "label": "Startup"
+            },
+            {
+              "value": "slowest",
+              "label": "Slow connections"
+            },
+            {
+              "value": "busiest",
+              "label": "Busy widgets"
+            }
+          ]
+        },
+        {
+          "id": "toolbar",
+          "type": "select",
+          "label": "Toolbar",
+          "default": "full",
+          "options": [
+            {
+              "value": "full",
+              "label": "All shortcuts in the layout"
+            },
+            {
+              "value": "compact",
+              "label": "First two shortcuts"
+            },
+            {
+              "value": "system",
+              "label": "Tenko labels and icons"
+            }
+          ]
+        }
+      ]
+    },
+    "orchestration": {
+      "intent": "widget-profiler",
+      "description": "Inspect widget performance measurements and the tabs and metrics in Widget Profiler.",
+      "keywords": [
+        "widget profiler",
+        "widget performance",
+        "profile widgets",
+        "slow widgets",
+        "widget metrics"
+      ],
+      "domains": [
+        "development",
+        "navigation"
+      ]
+    }
+  }
+}
