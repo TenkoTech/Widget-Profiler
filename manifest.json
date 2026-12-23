@@ -1,9 +1,24 @@
 {
   "id": "tenko.panel.profile",
   "name": "Widget Profiler layouts",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Arrange the Widget Profiler. Choose the order of its tabs, which metric columns the widget, plugin and startup tables show and in what order, and compact rows. Tenko keeps each title and unit and records every measurement.",
   "runtime": "wasm",
+  "activation": {
+    "commands": [
+      "tools.open"
+    ]
+  },
+  "services": {
+    "required": [
+      "settings",
+      "vault"
+    ],
+    "optional": [
+      "index",
+      "metadata"
+    ]
+  },
   "component": "plugin.component.wasm",
   "minApiVersion": "1.0.0",
   "capabilities": {},
